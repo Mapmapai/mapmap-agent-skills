@@ -1,0 +1,28 @@
+# Routine updates for the GitHub Actions in .github/workflows (this repo has
+# no package manifests): monthly, one grouped PR, at most two open
+# version-update PRs (MapMap policy for small repos, 9 Dec 2026).
+#
+# Majors are never raised as version updates: the weekly ops digest reports
+# them as decisions instead. The only ignore is that update-types rule, which
+# applies to version updates only, so security updates still arrive.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+      time: "06:00"
+      timezone: Etc/UTC
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "chore(ci)"
+    groups:
+      actions:
+        applies-to: version-updates
+        patterns: ["*"]
+      actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: [version-update:semver-major]
